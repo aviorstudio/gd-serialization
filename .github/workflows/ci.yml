@@ -30,7 +30,7 @@ concurrency:
 jobs:
   test:
     name: >-
-      ${{ github.event.pull_request.draft == true && 'Draft - Test' || inputs.head != '' && 'Validate dependency merge' || 'Test' }}
+      ${{ github.event.pull_request.draft == true && 'Draft - Build and test' || inputs.head != '' && 'Validate dependency merge' || 'Build and test' }}
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 45
