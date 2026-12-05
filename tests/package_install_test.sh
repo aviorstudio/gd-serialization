@@ -3,6 +3,9 @@ set -euo pipefail
 
 GODOT="${GODOT_BIN:-godot}"
 ZIP=${1:?usage: verify-package.sh PACKAGE.zip}
+if [[ "$ZIP" != /* ]]; then
+    ZIP="$PWD/$ZIP"
+fi
 FIXTURE=$(mktemp -d)
 trap 'rm -rf "$FIXTURE"' EXIT
 ADDON_DIR="@aviorstudio_gd-serialization"
@@ -10,7 +13,10 @@ INSTALL="$FIXTURE/addons/$ADDON_DIR"
 mkdir -p "$INSTALL"
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-python3 "$TOOLS_ROOT/helpers/addon-package.py" verify --manifest "$ROOT_DIR/package.files" --checksums "$ZIP.sha256" --archive "$ZIP"
+(cd "$ROOT_DIR" && akros package --verify-addon "$ZIP")
+export XDG_CONFIG_HOME="$FIXTURE/config"
+export XDG_CACHE_HOME="$FIXTURE/cache"
+export XDG_DATA_HOME="$FIXTURE/data"
 unzip -q "$ZIP" -d "$INSTALL"
 if find "$INSTALL" -type l -print -quit | grep -q .; then
     echo "ERROR: installed tree contains a symlink" >&2

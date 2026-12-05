@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 03b66ca2e0723db0609c0f3ae889359aa35ffd8d95cc6020cf92a21a38111e7b -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: c36219c0e4b3a54e3a25a2e56b57c6f784d86cd11d2c7bacdf6eaa6c94dbabb1 -->
 
 # gd-serialization
 
@@ -81,7 +81,7 @@ See `LICENSE`.
 
 ## Contributor checks
 
-Install [mise](https://mise.jdx.dev/) and GNU Make, then run:
+Install [mise](https://mise.jdx.dev/), then run these commands from the checkout root.
 
 ```sh
 mise run setup
@@ -89,6 +89,6 @@ mise run build
 mise run test
 ```
 
-`mise.toml` pins SDK versions. `cookbook.toml` declares the addon package and its real tests; the canonical generated Mise task block uses an exact Cookbook revision from `nicodes/cookbook`. Setup installs the pinned editor, export templates and applicable dependencies. Build creates and verifies the closed addon archive; tests run source checks, native assertions, security checks and the declared packaged integration or browser checks. Packaged tests require the current verified build. Test commands do not run setup or rebuild the addon.
+`mise.toml` pins the editor and contributor tools. Setup installs them from the lockfile. Build creates and verifies the addon archive in `dist`. The checks run native assertions, workflow linting, security scans, and an install test that exercises the packaged addon across editor restarts and verifies cleanup after disabling it. Run build before the packaged integration test.
 
-`mise run help` lists the available commands. Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration` or `mise run test:security` for an individual group, `mise run fmt` for formatting, and `mise run clean` for declared generated files. Build and test evidence stays in `.artifacts/verification`.
+`mise run help` lists the available commands. Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration` or `mise run test:security` for an individual group, `mise run fmt` for formatting, and `mise run clean` for declared generated files.
