@@ -10,17 +10,8 @@ updates:
     akros:
       patterns:
       - nicodes/akros*
-    managed-releases:
-      exclude-patterns:
-      - nicodes/akros*
-      patterns:
-      - nicodes/komizo-actions/*
-      update-types:
-      - minor
-      - patch
     routine-updates:
       exclude-patterns:
-      - nicodes/komizo-actions/*
       - "*clerk*"
       - "*pocketbase*"
       - "*crypto*"
@@ -48,7 +39,6 @@ updates:
     security-fixes:
       applies-to: security-updates
       exclude-patterns:
-      - nicodes/komizo-actions/*
       - "*clerk*"
       - "*pocketbase*"
       - "*crypto*"
